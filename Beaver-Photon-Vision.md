@@ -14,33 +14,24 @@ Beaverlib includes a class that can be used as a vision subsystem.
 
 Now, you can use this data by using `Vision.listeners.add("InsertListenerName", {result, camera -> Insert Your Code here})`, and the code in the lambda will run every frame a camera sees an apriltag. You can stop the function from running again by doing `Vision.listeners.remove("InsertListenerName")`
 
-If you want to estimate the robots position from the apriltags, you can copy the following code into your drivetrains init function (assuming you are using YAGSL)
-`// Updates odometry whenever vision sees apriltag
+If you want to estimate the robots position from the apriltags, you can copy the following code into your drivetrains init function
 
-        Vision.listeners.add(
+    // Updates odometry whenever vision sees apriltag
+    Vision.listeners.add(
+    "UpdateOdometry",
+       { result, camera ->
+         if (result.targets.isEmpty()) return@add
+           if (
+             !result.multitagResult.isPresent && (result.targets.first().poseAmbiguity > 0.3)
+            ) return@add
+            val newPose = camera.getEstimatedRobotPose(result) ?: return@add
+            addVisionMeasurement(newPose.toPose2d(), result.timestampSeconds)
+       },
+    )
+    setVisionMeasurementStdDevs(3.0, 4.0, 5.0)
 
-            "UpdateOdometry",
+Where `addVisionMeasurement` adds a vision measurement to the SwervePoseEstimator (`swerveDrive.addVisionMeasurement(robotPose, timestamp)` for YAGSL)
+and `setVisionMeasurementStdDevs` sets the vision standard deviations for the SwervePoseEstimator (`swerveDrive.swerveDrivePoseEstimator.setVisionMeasurementStdDevs(VecBuilder.fill(stdDevX, stdDevY, stdDevTheta))` for YAGSL)
 
-            { result, camera ->
 
-                if (result.targets.isEmpty()) return@add
-
-                if (
-
-                    !result.multitagResult.isPresent && (result.targets.first().poseAmbiguity > 0.3)
-
-                )
-
-                    return@add
-
-                val newPose = camera.getEstimatedRobotPose(result) ?: return@add
-
-                // addVisionMeasurement(newPose.toPose2d(), result.timestampSeconds, true)
-
-            },
-
-        )
-
-        setVisionMeasurementStdDevs(3.0, 4.0, 5.0)
-`
 
