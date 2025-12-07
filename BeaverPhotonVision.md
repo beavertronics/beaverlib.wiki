@@ -1,4 +1,4 @@
-Beaverlib includes a class that can be used as a vision subsystem.
+Beaverlib includes a class that can be used to quickly setup a vision subsystem.
 
 ***
 # Using Apriltag Pipeline
