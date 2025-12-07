@@ -7,7 +7,7 @@ Beaverlib includes a class that can be used as a vision subsystem.
 3.  Set `val Vision = BeaverPhotonVision()`
   - This will create a new subsystem named Vision. Every periodic, it will check each of the cameras for new results, and will call listener.update for each new result.
 4. Create a new BeaverVisionCamera for each of you connected Photon Vision cameras 
-  1. Set the name of the BeaverVisionCamera to what it is on the PhotonVision Dashboard
+  4.1. Set the name of the BeaverVisionCamera to what it is on the PhotonVision Dashboard
 
 
 
