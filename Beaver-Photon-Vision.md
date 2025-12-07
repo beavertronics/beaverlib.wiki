@@ -6,8 +6,41 @@ Beaverlib includes a class that can be used as a vision subsystem.
 2. Then, make a new file in your subsystems folder (Or wherever you keep your subsystems), named Vision
 3.  Set `val Vision = BeaverPhotonVision()`
   - This will create a new subsystem named Vision. Every periodic, it will check each of the cameras for new results, and will call listener.update for each new result.
-4. Create a new BeaverVisionCamera for each of you connected Photon Vision cameras 
-1. Set the name of the BeaverVisionCamera to what it is on the PhotonVision Dashboard
+4. Create a new `BeaverVisionCamera()` for each of you connected Photon Vision cameras 
+5. Set the name of the `BeaverVisionCamera()` to what it is on the PhotonVision Dashboard
+6. Set the `robotToCamera` to the offset of the camera to the center of the robot in real life (Or in CAD if you are confident)
+7. Set `layout` to `AprilTagFieldLayout.loadField(AprilTagFields.[insert this years field])` 
+8. Set strategy to the apriltage estimation strategy you would like to use (`PhotonPoseEstimator.PoseStrategy.MULTI_TAG_PNP_ON_COPROCESSOR` with `fallbackStrategy = PhotonPoseEstimator.PoseStrategy.CLOSEST_TO_REFERENCE_POSE` is reccomended)
 
+Now, you can use this data by using `Vision.listeners.add("InsertListenerName", {result, camera -> Insert Your Code here})`, and the code in the lambda will run every frame a camera sees an apriltag. You can stop the function from running again by doing `Vision.listeners.remove("InsertListenerName")`
 
+If you want to estimate the robots position from the apriltags, you can copy the following code into your drivetrains init function (assuming you are using YAGSL)
+`// Updates odometry whenever vision sees apriltag
+
+        Vision.listeners.add(
+
+            "UpdateOdometry",
+
+            { result, camera ->
+
+                if (result.targets.isEmpty()) return@add
+
+                if (
+
+                    !result.multitagResult.isPresent && (result.targets.first().poseAmbiguity > 0.3)
+
+                )
+
+                    return@add
+
+                val newPose = camera.getEstimatedRobotPose(result) ?: return@add
+
+                // addVisionMeasurement(newPose.toPose2d(), result.timestampSeconds, true)
+
+            },
+
+        )
+
+        setVisionMeasurementStdDevs(3.0, 4.0, 5.0)
+`
 
