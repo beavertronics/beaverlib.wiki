@@ -1,6 +1,6 @@
 Welcome to the Beaverlib wiki!
 
-This is a collection of classes and methods for Kotlin using WPILib shared between Teams 5970 and 2898 aimed at making FRC robot programming easier, by creating wrappers for WPILib classes that fully utilize Kotlin's extensive toolkit.
+This is a collection of classes and methods for Kotlin using WPILib shared between Teams 5970 and 2898 aimed at making FRC robot programming easier, by creating wrappers for WPILib classes that fully utilize Kotlin's extensive toolkit. However, this library can be used / contributed to by any who wish!
 
 ***
 
