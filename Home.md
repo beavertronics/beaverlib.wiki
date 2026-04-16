@@ -1,15 +1,20 @@
-Welcome to the beaverlib wiki!
+Welcome to the Beaverlib wiki!
 
-This is a collection of classes and methods for Kotlin using WPILib shared between Teams 5970 and 2898 aimed at making FRC robot programming easier, by creating wrappers for WPILib classes that fully utilize Kotlins extensive Toolkit.
+This is a collection of classes and methods for Kotlin using WPILib shared between Teams 5970 and 2898 aimed at making FRC robot programming easier, by creating wrappers for WPILib classes that fully utilize Kotlin's extensive toolkit.
 
+***
 
 # Getting Started
-You can add beaverlib to your FRC robot code as a submodule, by first navigating to your kotlin directory
+You can add Beaverlib to your FRC robot code as a submodule, by first navigating to your Kotlin directory:
 
 `cd src/main/kotlin`
 
-Then
+Then,
 
 `git submodule add https://github.com/beavertronics/beaverlib.git`
 
-The new folder will essentially act as its own github repository, meaning that you can navigate to the directory, and switch branches how you would normally for the parent repository (You can also use github desktop by adding the folder as a new repository, or IntelliJ will allow you to use both repositories by representing them as two folders)
+The new folder will essentially act as its own Github repository, meaning that you can navigate to the directory, and switch branches how you would normally for the parent repository (You can also use Github Desktop by adding the folder as a new repository, or IntelliJ will allow you to use both repositories by representing them as two folders).
+
+# Troubleshooting installation
+"Why isn't Beaverlib updating / showing up?"
+- To fix this, you can delete the Beaverlib directory and then reinstall. Refer to the guide above, "Installing Beaverlib".
