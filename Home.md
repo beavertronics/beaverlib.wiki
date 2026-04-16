@@ -15,6 +15,11 @@ Then,
 
 The new folder will essentially act as its own Github repository, meaning that you can navigate to the directory, and switch branches how you would normally for the parent repository (You can also use Github Desktop by adding the folder as a new repository, or IntelliJ will allow you to use both repositories by representing them as two folders).
 
+# Updating Beaverlib
+To update Beaverlib, you can update it in the terminal with the following command.
+`git submodule update --init --recursive --remote`
+- In editors like VSCode and IntellIJ, you can update Beaverlib the same way you update a branch of a repository.
+
 # Troubleshooting installation
 "Why isn't Beaverlib updating / showing up?"
 - To fix this, you can delete the Beaverlib directory and then reinstall. Refer to the guide above, "Installing Beaverlib".
