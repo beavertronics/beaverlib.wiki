@@ -1,3 +1,2 @@
-[Units](Units)
-
-[Vision](BeaverPhotonVision)
+[Beaver Vision](BeaverPhotonVision)
+[Beaver Units](Units)
