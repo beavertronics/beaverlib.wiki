@@ -7,17 +7,23 @@ This is a collection of classes and methods for Kotlin using WPILib shared betwe
 # Getting Started
 You can add Beaverlib to your FRC robot code as a submodule, by first navigating to your Kotlin directory:
 
-`cd src/main/kotlin`
+```shell
+cd src/main/kotlin
+```
 
 Then,
 
-`git submodule add https://github.com/beavertronics/beaverlib.git`
+```shell
+git submodule add https://github.com/beavertronics/beaverlib.git
+```
 
 The new folder will essentially act as its own Github repository, meaning that you can navigate to the directory, and switch branches how you would normally for the parent repository (You can also use Github Desktop by adding the folder as a new repository, or IntelliJ will allow you to use both repositories by representing them as two folders).
 
 # Updating Beaverlib
 To update Beaverlib, you can update it in the terminal with the following command.
-`git submodule update --init --recursive --remote`
+```shell
+git submodule update --init --recursive --remote
+```
 - In editors like VSCode and IntellIJ, you can update Beaverlib the same way you update a branch of a repository.
 
 # Troubleshooting installation
