@@ -7,10 +7,13 @@ Beaverlib includes a class that can be used to quickly set up a vision subsystem
 
 2. Then, make a new file in your subsystems folder (Or wherever you keep your subsystems), named "Vision".
 
-3.  Set `val Vision = BeaverPhotonVision()`
+3.  Create a vision instance. 
+```kotlin
+val Vision = BeaverPhotonVision()
+```
   - This will create a new subsystem named Vision. Every periodic, it will check each of the cameras for new results, and will call `listener.update` for each new result.
 
-4. Create a new `BeaverVisionCamera()` for each of your connected PhotonVision cameras.
+4. Create a new `BeaverVisionCamera()` instance for each of your connected PhotonVision cameras.
 
 5. Set the name of the `BeaverVisionCamera()` to what it is on the PhotonVision Dashboard.
 
@@ -18,10 +21,16 @@ Beaverlib includes a class that can be used to quickly set up a vision subsystem
 
 7. Set `layout` to `AprilTagFieldLayout.loadField(AprilTagFields.[insert this years field])`.
 
-8. Set strategy to the apriltage estimation strategy you would like to use.
-- (`PhotonPoseEstimator.PoseStrategy.MULTI_TAG_PNP_ON_COPROCESSOR` with `fallbackStrategy = PhotonPoseEstimator.PoseStrategy.CLOSEST_TO_REFERENCE_POSE` is recommended)
+8. Set strategy to the apriltage estimation strategy you would like to use. The following is recommended:
+```kotlin
+PhotonPoseEstimator.PoseStrategy.MULTI_TAG_PNP_ON_COPROCESSOR
+```
+with a fallback strategy of:
+```kotlin
+PhotonPoseEstimator.PoseStrategy.CLOSEST_TO_REFERENCE_POSE
+```
 
-***
+Below is an example of what you should end up with.
 
 ```kotlin
 //Vision Subsystem
